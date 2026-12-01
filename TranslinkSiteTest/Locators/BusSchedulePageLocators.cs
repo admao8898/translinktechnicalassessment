@@ -2,7 +2,7 @@
 
 namespace TranslinkSiteTest.Locators
 {
-    public class BusSchedulePageLocators
+    public static class BusSchedulePageLocators
     {
         public static readonly By Schedule_MapsLink = By.LinkText("Schedules and Maps");
         public static readonly By BusDropdownOption = By.LinkText("Bus");

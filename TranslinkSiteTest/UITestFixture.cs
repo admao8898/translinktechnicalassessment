@@ -51,7 +51,7 @@ namespace TranslinkSiteTest
             {
                 try
                 {
-                    TakeScreenShot.GetFailedTestScreenshot(driver);
+                    ScreenshotHelper.GetFailedTestScreenshot(driver);
                 }
                 catch (WebDriverException ex)
                 {

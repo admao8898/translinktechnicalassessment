@@ -1,26 +1,16 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
-using OpenQA.Selenium.Support.UI;
 using System;
-
-using System.Threading;
 using TranslinkSiteTest.Locators;
 using static TranslinkSiteTest.HelperFunctions.DateTimeGenerator;
 
 namespace TranslinkSiteTest.Pages
 {
-    public class BusSchedulesPage
+    public class BusSchedulesPage(IWebDriver driver)
     {
-        private readonly IWebDriver driver;
-        private readonly WebDriverWait wait;
+        private readonly IWebDriver driver = driver;
 
-        public BusSchedulesPage(IWebDriver drv)
-        {
-            driver = drv;
-            _ = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
-        }
-
-        public void HoverOnScheduleMapsLink()
+        public void HoverOverSchedulesAndMaps()
         {
             new Actions(driver)
                 .MoveToElement(driver.FindElement(BusSchedulePageLocators.Schedule_MapsLink))
@@ -28,26 +18,15 @@ namespace TranslinkSiteTest.Pages
             Console.WriteLine("Hover On Schedule & Map Link");
         }
 
-        public void ClickOnBusDropdown()
+        public void ClickBusMenuOption()
         {
             driver.FindElement(BusSchedulePageLocators.BusDropdownOption).Click();
             Console.WriteLine("Clicked on the Bus Dropdown Option");
         }
 
-        public string GetPageTitle()
-        {
-            return driver.Title;
-        }
-
-        public string GetCurrentUrl()
-        {
-            return driver.Url;
-        }
-
         public void EnterBusRoute(string busRoute)
         {
             driver.FindElement(BusSchedulePageLocators.FindScheduleSearchBox).SendKeys(busRoute);
-            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(30);
             driver.FindElement(By.TagName("body")).Click(); //click outside to close any pop-up if it appears
         }
 
@@ -57,7 +36,7 @@ namespace TranslinkSiteTest.Pages
         }
 
         // dynamic XPath allow for any bus route direction input without hardcoding it 
-        public void SelectClickDesiredBusRoute(string routeDirection)
+        public void SelectBusRoute(string routeDirection)
         {
             string finalXpath = string.Format(BusSchedulePageLocators.RouteDirectionOption, routeDirection);
             driver.FindElement(By.XPath(finalXpath)).Click();
@@ -65,9 +44,9 @@ namespace TranslinkSiteTest.Pages
         }
 
         // date function generation with days as method arguement
-        public void UpdateDateChoice(string days)
+        public void UpdateScheduleDate(string days)
         {
-            driver.FindElement(BusSchedulePageLocators.DateField).SendKeys(SystemDate(days)); //Call DateTimeGenerator 
+            driver.FindElement(BusSchedulePageLocators.DateField).SendKeys(GetAdjustedDate(days)); //Call DateTimeGenerator 
             return;
         }
 
@@ -87,7 +66,7 @@ namespace TranslinkSiteTest.Pages
         }
 
         // dynamic XPath allow for any bus stop input without hardcoding it 
-        public void SelectDesiredBusStop (string stopNumber)
+        public void SelectBusStop (string stopNumber)
         {
             string finalXpath = string.Format(BusSchedulePageLocators.BusStopOption, stopNumber);
             ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].click()", driver.FindElement(By.XPath(finalXpath)));
@@ -112,6 +91,22 @@ namespace TranslinkSiteTest.Pages
         public void ClickManageMyFavouritesLink()
         {
             driver.FindElement(BusSchedulePageLocators.ManageMyFavouritesLink).Click(); 
+        }
+
+        public string GetSelectedDate()
+        {
+            return driver.FindElement(BusSchedulePageLocators.DateField)
+                         .GetDomProperty("value");
+        }
+        public string GetStartTime()
+        {
+            return driver.FindElement(BusSchedulePageLocators.StartTimeField)
+                         .GetDomProperty("value");
+        }
+        public string GetEndTime()
+        {
+            return driver.FindElement(BusSchedulePageLocators.EndTimeField)
+                         .GetDomProperty("value");
         }
     }
 }

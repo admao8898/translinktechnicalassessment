@@ -6,19 +6,19 @@ namespace TranslinkSiteTest.HelperFunctions
     {
         //Function returns System Date and Time. User may use dates/times are either past, current, or future relative to current date/time
 
-        public static string SystemDate(string days)
+        public static string GetAdjustedDate(string days)
         {
-            string dateFormat = "yyyy/MM/dd";
+            int dayInteger;
 
             //Verify string is an integer
-            if (int.TryParse(days, out int dayInteger))
+            if (!int.TryParse(days, out _))
             {
-                dayInteger = Convert.ToInt32(days);
+                throw new Exception("String must be integer type only, i.e. '8' for +8 days or '-3' for -3 days");
             }
 
             else
             {
-                throw new Exception("String must be integer type only, i.e. '8' for +8 days or '-3' for -3 days");
+                dayInteger = Convert.ToInt32(days);
             }
 
             DateTime today = DateTime.Today;

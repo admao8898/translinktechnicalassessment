@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace TranslinkSiteTest.HelperFunctions
 {
-    public static class TakeScreenShot
+    public static class ScreenshotHelper
     {
         public static void CaptureScreenshot(IWebDriver driver, string label)
         {
