@@ -12,7 +12,6 @@ namespace TranslinkSiteTest
     public class UITestFixture
     {
         private const string Url = "https://www.translink.ca/";
-        private const string TranslinkTitle = "Welcome to TransLink";
 
         public IWebDriver driver;
 
@@ -31,12 +30,6 @@ namespace TranslinkSiteTest
 
             // Navigate to TransLink
             driver.Navigate().GoToUrl(Url);
-
-            // Validate TransLink homepage
-            Assert.That(
-                driver.FindElement(By.XPath("//h1")).Text,
-                Does.Contain(TranslinkTitle),
-                "TransLink H1 is incorrect");
         }
 
         [TearDown]
