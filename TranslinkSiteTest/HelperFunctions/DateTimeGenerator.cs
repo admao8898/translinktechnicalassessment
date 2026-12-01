@@ -21,26 +21,13 @@ namespace TranslinkSiteTest.HelperFunctions
                 throw new Exception("String must be integer type only, i.e. '8' for +8 days or '-3' for -3 days");
             }
 
-            string date = DateTime.Today.AddDays(dayInteger).ToString(dateFormat);
+            DateTime today = DateTime.Today;
+            string date = today.AddDays(dayInteger).ToString("yyyy/MM/dd");
+
+            Console.WriteLine($"Today's date: {today:yyyy/MM/dd}");
+            Console.WriteLine($"Adjusted date ({dayInteger:+0;-0;0} days): {date}");
+
             return date;
-        }
-
-        public static string SystemTime(string times)
-        {
-            string timeFormat = "hh:mm tt";
-
-            if (int.TryParse(times, out int timeInteger))
-            {
-                timeInteger = Convert.ToInt32(times);
-            }
-
-            else
-            {
-                throw new Exception("String must be integer type only, i.e. '8' for +8 hours or '-3' for -3 hours");
-            }
-
-            string time = DateTime.Now.AddHours(timeInteger).ToString(timeFormat);
-            return time;
         }
     }
 }

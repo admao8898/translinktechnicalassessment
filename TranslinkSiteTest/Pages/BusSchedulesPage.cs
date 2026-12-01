@@ -25,11 +25,13 @@ namespace TranslinkSiteTest.Pages
             new Actions(driver)
                 .MoveToElement(driver.FindElement(BusSchedulePageLocators.Schedule_MapsLink))
                 .Perform();
+            Console.WriteLine("Hover On Schedule & Map Link");
         }
 
         public void ClickOnBusDropdown()
         {
             driver.FindElement(BusSchedulePageLocators.BusDropdownOption).Click();
+            Console.WriteLine("Clicked on the Bus Dropdown Option");
         }
 
         public string GetPageTitle()
@@ -54,13 +56,15 @@ namespace TranslinkSiteTest.Pages
             ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].click()", driver.FindElement(BusSchedulePageLocators.FindScheduleButton));
         }
 
+        // dynamic XPath allow for any bus route direction input without hardcoding it 
         public void SelectClickDesiredBusRoute(string routeDirection)
         {
-            Thread.Sleep(500);
             string finalXpath = string.Format(BusSchedulePageLocators.RouteDirectionOption, routeDirection);
             driver.FindElement(By.XPath(finalXpath)).Click();
+            Console.WriteLine($"Clicked on Bus route direction: {routeDirection}");
         }
 
+        // date function generation with days as method arguement
         public void UpdateDateChoice(string days)
         {
             driver.FindElement(BusSchedulePageLocators.DateField).SendKeys(SystemDate(days)); //Call DateTimeGenerator 
@@ -82,6 +86,7 @@ namespace TranslinkSiteTest.Pages
             driver.FindElement(BusSchedulePageLocators.SchedulesTimeFilterSearchButton).Click();    
         }
 
+        // dynamic XPath allow for any bus stop input without hardcoding it 
         public void SelectDesiredBusStop (string stopNumber)
         {
             string finalXpath = string.Format(BusSchedulePageLocators.BusStopOption, stopNumber);
@@ -97,7 +102,6 @@ namespace TranslinkSiteTest.Pages
         {
             driver.FindElement(BusSchedulePageLocators.AddToFavNameField).Clear();
             driver.FindElement(BusSchedulePageLocators.AddToFavNameField).SendKeys(name);
-            Thread.Sleep(500);
         }
 
         public void ClickAddToFavouritesNameButton()
